@@ -14,7 +14,7 @@
 
 ## 2. 使用方法
 
-[App/MuSX_REMO-CON-1.0.0-win-x64.zip](/MuSX_REMO-CON/App/)に同梱する readme.md / readme_ja.md を参照してください。必要とする環境、使い方等の詳細が記載されています。
+[App/MuSX_REMO-CON-1.0.1-win-x64.zip](/MuSX_REMO-CON/App/)に同梱する readme.md / readme_ja.md を参照してください。必要とする環境、使い方等の詳細が記載されています。
 
 使用例：　※Xへのリンクです。
 

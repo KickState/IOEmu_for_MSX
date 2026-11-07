@@ -68,7 +68,9 @@ USBバスパワーが給電されている状態で電源スイッチをONにす
 |SW#|OFF|ON|備考
 |--|--|--|--
 |S1 (左)|Normal|Boost| μSX ENGINE-Vの動作モード
-|S2 (右)|JIS|五十音| かなキーの配列（MSXの機能として）
+|S2 (右)|USBポート|Groveポート| Key入力用シリアルポートの選択 ※ U3用FW Rev.1.0.1以降
+
+※ S2をON（Key入力をGroveポート）とした場合、Groveポートはテープや汎用UARTとしては使用できなくなります。
 
 ### (3) リセットスイッチ
 
@@ -98,13 +100,16 @@ D-sub 9ピンのコネクタ J3は、汎用入出力インターフェースで�
 
 ### (5) Groveポート
 
-4ピンコネクタ CN2は、オプション基板との接続に使用します。Groveコネクタの互換品です。データレコーダー（カセット）インターフェースを追加等に使用します。
+[μSX ENIGINE](/MuSX_ENGINE-V/readme_musx_engine-v.md)の拡張 IO-portをGroveポート（CN2: Groveコネクタ互換品の4ピンコネクタ）に割り当てています。
+オプション基板やMIDI I/Fモジュール等との接続に使用します。データレコーダー（カセット）インターフェースにも使用します。
 
-詳細は、[MuSX OptionBoardのReadme](/MuSX_OptionBoard/readme_musx_optionboard.md)を参照ください。
+※拡張UARTには、U3用FW Rev.1.0.1でUARTに対応しました。
+
+オプション基板の詳細は、[MuSX OptionBoardのReadme](/MuSX_OptionBoard/readme_musx_optionboard.md)を参照ください。
 
 ### (6) モニタ出力
 
-モニタとの接続は、PICO9918付属のVGAアダプタ、又はHDMIアダプタを使用してください。これらのアダプタはPICO9918とFFCケーブルで接続します。詳細は[PICO9918](https://github.com/visrealm/pico9918)の仕様を参照してください。
+ディスプレイモニタとの接続は、PICO9918付属のVGAアダプタ、又はHDMIアダプタを使用してください。これらのアダプタはPICO9918とFFCケーブルで接続します。詳細は[PICO9918](https://github.com/visrealm/pico9918)の仕様を参照してください。
 
 ## 8. 使用例
 
@@ -115,6 +120,7 @@ D-sub 9ピンのコネクタ J3は、汎用入出力インターフェースで�
 * [GAME中のキー入力](https://x.com/kickstate7/status/2078308414539854075)
 * [BOOST MODE](https://x.com/kickstate7/status/2078794689503953156)
 * [SIZE感](https://x.com/kickstate7/status/2078411212296192333)
+* [MIDI再生](https://x.com/kickstate7/status/2111589666428440759)
 
 また、以下のカートリッジの起動確認していますが、動作を保証するものではありません。
 

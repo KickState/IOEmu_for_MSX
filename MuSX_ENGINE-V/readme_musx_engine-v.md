@@ -50,8 +50,27 @@ MSXCLOCKは、PICから出力されます。クロック周波数は、Normal mo
 
 ベースボードの回路例：[μSX SYSTEM Simplex](/MuSX_SYSTEM_Simplex/schematic/MuSX_SYSTEM_Simplex.pdf)
 
+## 5. 機能
 
-## 5. Key入力
+### 5.1. MAIN/SUB ROM
+
+MAIN/SUB-ROMデータを専用ツールを使ってPICのfirmwareにマージすることで、PICによるMAIN/SUB-ROMエミュレーション機能を利用することができます（SUB ROMは今後対応予定）。
+
+**※ MAIN/SUB-ROMデータはマージツールには同梱されていません。お手持ちのMSX本体からDUMPしてください。DUMPツールは一般公開されているもの等を利用ください。SLOT CHECKERが便利です。**
+
+μSX ENGINE-Vは、4つの8-bit PICマイコン(回路図のリファレンス番号：U2, U3, U5, U6)を使用しますが、ROMエミュレーションを使用する場合は、U2のPIC18用firmwareにMAIN/SUB-ROMデータをマージします。
+
+マージツール(Win用)はGUI操作で簡単に使用できます。同梱の[musx_mainrom_merge.exe](/MuSX_ENGINE-V/tools/public_release_20260816.zip)を実行（ダブルクリック）し、U2のPIC18ファームウェア(hexファイル)、MAIN-ROM(32KByteのバイナリファイル)、統合後のファイル名を指定し、「MAIN-ROMを挿入」ボタンをクリックしてください。MAIN-ROMマージ後のU2 PIC18用firmwareが生成されます。詳細は、ツールに同梱するREADMEを参照してください。
+
+![MuSX MERGE TOOL](image/merge_tool.jpg)
+
+マージ後のfirmwareをU2のPIC18に書き込んでください（書き込み方法は後述）。
+
+**※ ROMエミュレーション機能を使用しない場合（ベースボード上にSLOT0に接続する物理ROMを実装する場合）は、MAIN-ROMをマージせずに、元のfirmwareをそのままU2に書き込んでください。MAIN-ROMがマージされていないfirmwareをU2のPIC18に書き込んだ場合は、μSX ENGINE-Vの「SLOT0n」ピン（基本スロット0のスロットセレクト信号）が有効化されます。**
+
+前述の通り、PICによるROMエミュレーションの場合は、バスアクセスに追加のWAITが挿入されますので、基板サイズ、部品コストと速度とのトレードオフです。
+
+### 5.2. Key入力
 
 UART入力（シリアル入力）をMSXのKeyMatrixに変換します。
 
@@ -81,37 +100,33 @@ TeraTerm VT100端末のESCシーケンスに対応しています。Windows向�
 |F11|CAPS|
 |F12|かな|
 
-## 6. リセットスイッチ
+### 5.3. 拡張 IO-PORT
 
-μSX ENGINE-Vモジュール上にリセットスイッチはありませんが、ベースボード側に搭載できます。リセットスイッチを実装する場合は、μSX ENGINE-Vモジュール上のJP1～JP4のソルダージャンパーをショートした上で、J1のRSWnピン（Active low）にスイッチを接続してください。
+μSXでは、PSG PORT-A[7] （入力）と PPI PORT-C[5] （出力）を機能拡張用のIOポートとして使用します。Defualt設定ではこれらのポートは TAPE(CAS) I/F として使用されます。ベースボードの[μSX SYSYTEM Simplex](/MuSX_SYSTEM_Simplex/readme_musx_system_simplex.md)では、これらのポートを Groveポート に割り当てています。
 
-**(注意) JP1～JP4のショートは、各PICマイコンのfirmwareを書き込んだ後に行って下さい。**
+U3用FW Rev.1.0.1以降からこれらのポートを拡張UARTとして利用できるようになりました。Key入力とは別Chとなり、独立して使用できます。この拡張UARTの制御レジスタ群は、以下のIOポートに割り当てられています。
 
-## 7. MAIN/SUB ROM
+|IO-port address|レジスタ|R/W|7|6|5|4|3|2|1|0
+|--|--|--|--|--|--|--|--|--|--|--|
+|0xE8|受信データレジスタ|R|RxD7|RxD6|RxD5|RxD4|RxD3|RxD2|RxD1|RxD0
+|0xE8|送信データレジスタ|W|TxD7|TxD6|TxD5|TxD4|TxD3|TxD2|TxD1|TxD0
+|0xE9|ステータスレジスタ|R|0|0|0|0|0|EMPT|RRDY|TRDY
+|0xE9|モードレジスタ|W|-|-|-|-|-|-|B2|B1
+|0xE9|コマンドレジスタ|W|0|IR|0|0|0|RE|0|TEN
 
-MAIN/SUB-ROMデータを専用ツールを使ってPICのfirmwareにマージすることで、PICによるMAIN/SUB-ROMエミュレーション機能を利用することができます（SUB ROMは今後対応予定）。
+turboRのMIDIポートアドレスと同じ番地に割り当てています。
+基本的には8251準拠ですが、モードレジスタは、ストップビット:1bit、パリティビット：無し、データ長：８bit固定となっています。また、B2、B1の設定値は以下の通りです。
 
-**※ MAIN/SUB-ROMデータはマージツールには同梱されていません。お手持ちのMSX本体からDUMPしてください。DUMPツールは一般公開されているもの等を利用ください。SLOT CHECKERが便利です。**
+|B2|B1|機能|
+|--|--|--|
+|0|0|拡張IO-PORTを TAPE I/F として使用 (Default)|
+|0|1|拡張IO-PORTを UART I/F として使用: baud-rate 115.2kbps|
+|1|0|拡張IO-PORTを UART I/F として使用: baud-rate 31.25kbps|
+|1|1|拡張IO-PORTを UART I/F として使用: baud-rate 9600bps|
 
-μSX ENGINE-Vは、4つの8-bit PICマイコン(回路図のリファレンス番号：U2, U3, U5, U6)を使用しますが、ROMエミュレーションを使用する場合は、U2のPIC18用firmwareにMAIN/SUB-ROMデータをマージします。
+その他、FIFO段数は大幅に拡張されていますが、割り込み機能はサポートしていません。
 
-マージツール(Win用)はGUI操作で簡単に使用できます。同梱の[musx_mainrom_merge.exe](/MuSX_ENGINE-V/tools/public_release_20260816.zip)を実行（ダブルクリック）し、U2のPIC18ファームウェア(hexファイル)、MAIN-ROM(32KByteのバイナリファイル)、統合後のファイル名を指定し、「MAIN-ROMを挿入」ボタンをクリックしてください。MAIN-ROMマージ後のU2 PIC18用firmwareが生成されます。詳細は、ツールに同梱するREADMEを参照してください。
-
-![MuSX MERGE TOOL](image/merge_tool.jpg)
-
-マージ後のfirmwareをU2のPIC18に書き込んでください（書き込み方法は後述）。
-
-**※ ROMエミュレーション機能を使用しない場合（ベースボード上にSLOT0に接続する物理ROMを実装する場合）は、MAIN-ROMをマージせずに、元のfirmwareをそのままU2に書き込んでください。MAIN-ROMがマージされていないfirmwareをU2のPIC18に書き込んだ場合は、μSX ENGINE-Vの「SLOT0n」ピン（基本スロット0のスロットセレクト信号）が有効化されます。**
-
-前述の通り、PICによるROMエミュレーションの場合は、バスアクセスに追加のWAITが挿入されますので、基板サイズ、部品コストと速度とのトレードオフです。
-
-## 8. RTC
-
-MSX2以降で必要となるRTC機能もブートに必要な機能に限定して実装しています（時計としては動作しません）。前述のROMエミュレーションが現時点ではSUB-ROMに対応できていませんが、物理ROMによるMAIN/SUB-ROMとVDP9938/58との組み合わせでMSX2/2+互換機を構成可能です。
-
-※ SUB-ROMのROMエミュレーションは開発中ですが、テスト実装では動いています。
-
-## 9. MSXCLOCK
+### 5.4. MSXCLOCK
 
 MSXCLOCKは、U2のPIC18より出力されます。クロック周波数は、Normal modeで3.579545MHz、Boost modeで6MHz or 8MHzです。Normal/Boost modeの設定はMODEピンで変更できます。
 
@@ -126,11 +141,26 @@ MSXCLOCKは、U2のPIC18より出力されます。クロック周波数は、No
 
 ※ ROMエミュレーションにおいても任意タイミングでMODE変更できるfirmwareもextrasフォルダにオマケで用意していますが、オーバーヘッドが若干増える（ROMエミュレーションの実行速度が若干落ちる）ため、あまりおススメしません。
 
-## 10. LED
+
+
+### 5.5. RTC
+
+MSX2以降で必要となるRTC機能もブートに必要な機能に限定して実装しています（時計としては動作しません）。前述のROMエミュレーションが現時点ではSUB-ROMに対応できていませんが、物理ROMによるMAIN/SUB-ROMとVDP9938/58との組み合わせでMSX2/2+互換機を構成可能です。
+
+※ SUB-ROMのROMエミュレーションは開発中ですが、テスト実装では動いています。
+
+
+### 5.6. リセットスイッチ
+
+μSX ENGINE-Vモジュール上にリセットスイッチはありませんが、ベースボード側に搭載できます。リセットスイッチを実装する場合は、μSX ENGINE-Vモジュール上のJP1～JP4のソルダージャンパーをショートした上で、J1のRSWnピン（Active low）にスイッチを接続してください。
+
+**(注意) JP1～JP4のショートは、各PICマイコンのfirmwareを書き込んだ後に行って下さい。**
+
+### 5.7. LED
 
 μSX ENGINE-Vモジュール上にLED(回路図のリファレンス番号：LED1)が1つ実装されていますが、このLEDはU2のPIC18が正常にブートした後に点灯します。従って、U2のPIC18にfirmwareが書き込まれていない場合は、電源オンしても点灯しません。現状、ブート確認以外の用途には使用していませんので、未実装でも構いません。
 
-## 11. 使用例
+## 6. 使用例
 
 以下、使用例です。※ Xへのリンクです。
 
@@ -139,8 +169,7 @@ MSXCLOCKは、U2のPIC18より出力されます。クロック周波数は、No
 * [GAMEプレイ](https://x.com/kickstate7/status/2076130453283819613)
 * [GAME中のキー入力](https://x.com/kickstate7/status/2078308414539854075)
 * [BOOST MODE](https://x.com/kickstate7/status/2078794689503953156)
-* [MSX2起動（開発中）](https://x.com/kickstate7/status/2080880823335817374)
-
+* [VDP-EVM（MSX2互換モジュール開発中）](https://x.com/kickstate7/status/2113939931664154631)
 
 また、ベースボード「[μSX SYSTEM Simplex](/MuSX_SYSTEM_Simplex/readme_musx_system_simplex.md)」との組み合わせ条件にて、以下のカートリッジの起動を確認していますが、動作を保証するものではありません。
 
@@ -154,7 +183,7 @@ MSXCLOCKは、U2のPIC18より出力されます。クロック周波数は、No
 * MSXπ (IDE,ロム魂)
 * ESERAM air
 
-## 12. PICマイコン用Firmwareの書き込み方法
+## 7. PICマイコン用Firmwareの書き込み方法
 
 μSX ENGINE-Vは、4つの8-bit PICマイコン(回路図のリファレンス番号：U2, U3, U5, U6)を使用しますが、それぞれにfirmwareを書き込む必要があります。
 
@@ -216,7 +245,7 @@ Deviceとfirmware(HEXファイル)を選択後、「Connect」をクリックす
 
 ![Firmware-selection](image/musx_fw_u5-6_pic16.jpg)
 
-## 13. 基板の発注方法
+## 8. 基板の発注方法
 
 基板の発注方法を例示しますが、利用者の責任において実施して下さい。[IOEμの免責事項](../readme.md)を参照下さい。
 

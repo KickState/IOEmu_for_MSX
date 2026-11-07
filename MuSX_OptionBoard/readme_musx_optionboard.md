@@ -24,13 +24,15 @@
 
 ### 1.3. USB-Serial Converter基板
 
- 　準備中
+* USB-Serial Converter基板は、Gorveポートの UART I/F を USB Serial に変換するための基板です。
+* Groveポートを UART I/F（U3用FW Rev.1.0.1以降で対応）で使用する場合にご利用頂けます。
+* μSXのGroveポートの電源端子は 5V出力 ですが、USBホストの5V電源は本基板上で分離していますので、安全にμSXと接続できます。
 
 ## 2. 外観
 
 以下、外観写真です。
 
-左：CAS-IF基板、中：X-Converter基板、右：USB-Serial Converter基板（準備中）
+左：CAS-IF基板、中：X-Converter基板、右：USB-Serial Converter基板
 
 ![X-Converter](image/3-type_optionboard.jpg)
 
@@ -84,11 +86,15 @@ X-Converter基板は、Gorveポート間をクロス接続するための基板�
 
 使用例：
 * [μSXとPCの接続](https://x.com/kickstate7/status/2093656150164287781)
-* [μSX REMO-CON（開発中）](https://x.com/kickstate7/status/2102266657418924238)
+* [μSX REMO-CON](https://x.com/kickstate7/status/2102266657418924238)
 
 ### 3.3. USB-Serial Converter基板
 
-　準備中。
+USB-Serial Converter基板は、GorveポートのUART I/FをUSB Serialに変換するための基板です。
+GroveポートをUART I/Fとして使用するには、U3用FW Rev.1.0.1以降が必要です。
+
+基板のJ1に[USB-シリアル変換モジュール CH340E ](https://eleshop.jp/shop/g/gN9E316/)を半田実装してください。
+Groveポートの電源端子は 5V出力 ですが、USBホストの5V電源入力は分離していますので、安全にμSXと接続できます。
 
 ## 4. TOOLS
 

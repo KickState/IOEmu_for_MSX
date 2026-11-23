@@ -17,7 +17,7 @@ SCC音源をリアルタイムにエミュレーションする SCC-Emu から�
 **μSX is an MSX-compatible computer powered by 8-bit PIC microcontrollers.**
 * [IOEμ: μSX ENGINE-V (core-module)](/MuSX_ENGINE-V/readme_musx_engine-v.md) **New !**
 * [IOEμ: μSX SYSTEM Simplex (base-board)](/MuSX_SYSTEM_Simplex/readme_musx_system_simplex.md) **New !**
-* [TOOLS for μSX)](/MuSX_TOOLS/readme_musx_tools.md) **New !**
+* [TOOLS for μSX](/MuSX_TOOLS/readme_musx_tools.md) **New !**
 * [OptionBoard for μSX](/MuSX_OptionBoard/readme_musx_optionboard.md) **New !**
 * [μSX REMO-CON (App for μSX)](/MuSX_REMO-CON/readme_musx_remo-con.md) **New !**
 

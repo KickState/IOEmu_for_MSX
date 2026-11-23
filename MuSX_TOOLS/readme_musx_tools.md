@@ -1,4 +1,4 @@
-# MuSX TOOLS
+# μSX TOOLS
 
 ## はじめに
 
@@ -34,6 +34,25 @@ DOSコマンド「MUSXMIDI.COM」を使用してMIDIデータを再生出来ま�
 ![MIDI with SS for Grove port](image/Grove_uart_midi-unit_2.jpg)
 
 ![MIDI for Grove port](image/Grove_uart_midi-unit.jpg)
+
+### 3. μSX STATION-X
+
+μSX専用のTerminalソフトです。GroveポートをUARTとして使用します。
+
+Clock Boost時は115.2Kbpsの高速シリアル通信を使用できます。Noramlモード時でも31.25kbpsでの通信が可能です。
+ファイル転送として、YMODEM、XMODEM、RAW等に対応します。
+また、PICO9918の拡張機能を利用し、80文字/行表示を実現しています。HEXダンプ表示も可能です。
+
+使用方法等の詳細は、[ツール](/MuSX_TOOLS/MuSX_STATION-X/)に同梱するREADMEを参照してください。
+
+適宜、OptionBoard の X-Conveter基板、USB-Serial Converter基板 と併用すると便利かと思います。[OptionBoardのReadme](/MuSX_OptionBoard/readme_musx_optionboard.md)を参照ください。
+
+![STATION-X](image/station-x.jpg)
+
+以下、使用例（開発時のバージョンです）です。※ Xへのリンクです。
+
+* [高速スクロール](https://x.com/kickstate7/status/2113569612780716156)
+* [多機能](https://x.com/kickstate7/status/2116412953335636097)
 
 
 
